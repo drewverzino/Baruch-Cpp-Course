@@ -1,0 +1,2 @@
+hello how are you
+CTRL + D / EOF is a correct ending.

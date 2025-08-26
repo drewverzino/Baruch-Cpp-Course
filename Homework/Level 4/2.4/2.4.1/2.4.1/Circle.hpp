@@ -1,0 +1,54 @@
+//
+//  Circle.hpp
+//  2.4.1
+//
+//  Created by Andrew Verzino on 6/29/25.
+//
+
+#ifndef Circle_hpp
+#define Circle_hpp
+
+#define _USE_MATH_DEFINES
+
+#include <stdio.h>
+#include "Point.hpp"
+#include <iostream>
+#include <string>
+#include <sstream>
+
+class Circle 
+{
+private:
+    Point m_centre;   // Center of circle
+    double m_radius;  // Length of circle radius
+
+public:
+    /*--------------------- Constructors / Destructor ----------------*/
+    Circle();                                   // Default: centre = (0,0), radius = 1.0
+    Circle(const Point& pt, const double r);     // Custom: centre = (x,y), radius = r
+    Circle(const Circle& other);                 // Copy constructor
+    ~Circle();                                  // Destructor
+
+    /*--------------------- Operator Overloading ---------------------*/
+    Circle& operator = (const Circle& source);   // Assignment operator
+
+    /*--------------------- Getters ---------------------------------*/
+    Point CentrePoint() const;                   // Get center point
+    double Radius() const;                       // Get radius
+
+    /*--------------------- Setters ---------------------------------*/
+    void CentrePoint(const Point& pt) { m_centre = pt; }
+    void Radius(double r) { m_radius = r; }
+
+    /*--------------------- Utility ---------------------------------*/
+    double Diameter() const;                     // Calculate diameter
+    double Area() const;                         // Calculate area
+    double Circumference() const;                // Calculate circumference
+    std::string ToString() const;                // String representation
+};
+
+/*--------------------- Inline Getter Implementations ---------------*/
+inline Point Circle::CentrePoint() const { return m_centre; }
+inline double Circle::Radius() const { return m_radius; }
+
+#endif /* Circle_hpp */
